@@ -1,0 +1,9 @@
+# One line per suggestion rejected or changed: what, why, what was done instead.
+# Gaps-plan implementation changes:
+- Earlier patterns/authored tables duplicated checksums logic; replaced with provided datamap/checksums.py and datamap/yamlmini.py as the single source of truth.
+- Earlier redaction masked emails with last4 and applied registry first; changed to the plan's order (card, Aadhaar, GSTIN, PAN, phone, email->[email], registry 6+->[redacted]).
+- Earlier GSTIN rule treated every valid GSTIN as financial personal; changed to J3 conditional rule: individual/proprietorship only when embedded PAN 4th letter is P, else business not-personal with evidence.
+- Earlier person-name heuristic missed Devanagari vowel signs (Unicode marks); fixed to accept letters/marks for non-Latin scripts.
+- Added J8 note_only rule and city-plus-name combination note/table note per gaps plan.
+- Added --extra-csv pseudo-tables (sheet:<stem>, sql_type unknown).
+- Fixture event_attendees row 2 DOB changed to 2010-02-14 as specified by the updated scaffold.

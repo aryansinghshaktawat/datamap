@@ -1,0 +1,745 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Datamap — where is the personal data</title>
+<style>
+:root {
+  --bg: #f6f7f9;
+  --card: #ffffff;
+  --ink: #1d2433;
+  --muted: #5b6475;
+  --line: #dfe3ea;
+  --accent: #2f5d8a;
+  --high-bg: #fff1f0;
+  --high-line: #e0a39b;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  padding: 28px;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  line-height: 1.45;
+}
+h1 { margin: 0 0 6px; font-size: 26px; }
+h2 { margin: 28px 0 10px; font-size: 19px; }
+h2 .table-meta { color: var(--muted); font-size: 13px; font-weight: 400; margin-left: 8px; }
+p { margin: 6px 0; }
+.meta { color: var(--muted); font-size: 13px; }
+.layout { max-width: 1500px; margin: 0 auto; }
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 12px;
+  margin: 18px 0;
+}
+.card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 12px 14px;
+}
+.card .label { color: var(--muted); font-size: 12px; text-transform: uppercase; letter-spacing: .04em; }
+.card .value { font-size: 24px; font-weight: 700; margin-top: 4px; }
+.legend {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 12px 14px;
+  margin: 14px 0 8px;
+  font-size: 13px;
+}
+.legend-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 5px 0; }
+.badge {
+  display: inline-block;
+  border-radius: 999px;
+  padding: 2px 8px;
+  font-size: 11px;
+  font-weight: 600;
+  border: 1px solid var(--line);
+  white-space: nowrap;
+}
+.cat-not_personal { background: #eef0f3; color: #45505f; }
+.cat-identifier { background: #e8f1ff; color: #1f4d8a; }
+.cat-contact { background: #e9f7ef; color: #1f6b43; }
+.cat-financial { background: #fff4d6; color: #7a5a00; }
+.cat-health { background: #ffe8f0; color: #8a1f4d; }
+.cat-children { background: #f1e8ff; color: #5a2a8a; }
+.cat-credential { background: #ffe9dc; color: #8a3a1f; }
+.cat-free_text_pii { background: #e8f7f8; color: #1f6670; }
+.harm-high { background: #ffd9d4; color: #8a1f1f; border-color: #e0a39b; }
+.harm-standard { background: #fff4d6; color: #7a5a00; }
+.harm-none { background: #eef0f3; color: #45505f; }
+.badge.sensitive { background: #8a1f1f; color: #fff; border-color: #8a1f1f; }
+.badge.children { background: #5a2a8a; color: #fff; border-color: #5a2a8a; }
+.badge.review { background: #fff0b3; color: #5c4700; border-color: #d8bc4b; }
+.badge.human { background: #1f6b43; color: #fff; border-color: #1f6b43; }
+table { width: 100%; border-collapse: collapse; font-size: 12px; background: var(--card); }
+th, td { border: 1px solid var(--line); padding: 7px 8px; text-align: left; vertical-align: top; }
+th { background: #eceff4; font-size: 11px; text-transform: uppercase; letter-spacing: .03em; }
+tr.high-harm-row { background: var(--high-bg); }
+td.evidence { min-width: 260px; max-width: 460px; word-wrap: break-word; }
+td.status { min-width: 150px; }
+.tag { display: inline-block; margin: 2px 4px 2px 0; }
+.stale { background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 10px 14px; }
+footer {
+  margin-top: 32px;
+  padding: 16px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  font-size: 13px;
+}
+footer ul { margin: 8px 0 0 18px; padding: 0; }
+code { background: #eef0f3; padding: 1px 4px; border-radius: 4px; }
+</style>
+</head>
+<body><div class="layout">
+<h1>Datamap: where is the personal data</h1>
+<p class="meta">Run date: 2026-12-16 · Schema: schema.sql · Samples: samples · Policy: policy.yml · Decisions: decisions.yml</p>
+<div class="cards">
+<div class="card"><div class="label">Personal columns</div><div class="value">21 / 52</div></div>
+<div class="card"><div class="label">Needs notice</div><div class="value">21</div></div>
+<div class="card"><div class="label">High harm</div><div class="value">13</div></div>
+<div class="card"><div class="label">Awaiting review</div><div class="value">7</div></div>
+</div>
+<div class="legend">
+<div class="legend-row"><strong>Categories:</strong>
+<span class="badge cat-not_personal">Not personal</span>
+<span class="badge cat-identifier">Identifier</span>
+<span class="badge cat-contact">Contact</span>
+<span class="badge cat-financial">Financial</span>
+<span class="badge cat-health">Health</span>
+<span class="badge cat-children">Children</span>
+<span class="badge cat-credential">Credential</span>
+<span class="badge cat-free_text_pii">Free text (PII possible)</span>
+</div>
+<div class="legend-row"><strong>Harm:</strong> <span class="badge harm-high">high</span> <span class="badge harm-standard">standard</span> <span class="badge harm-none">none</span> <span class="meta">Confidence: high / medium / low. High harm is an internal tier, not a legal category.</span></div>
+<div class="legend-row"><strong>Badges:</strong> <span class="badge sensitive">sensitive</span> <span class="badge children">under-18s: verifiable parental consent</span> <span class="badge review">needs review</span></div>
+</div>
+<section class="table-section" data-table="users">
+<h2>users<span class="table-meta">9 personal of 15 columns</span></h2>
+<p class="meta table-note">Location fields are not personal alone; combined with full_name in this table they form part of a personal record.</p>
+<table>
+<thead><tr><th>Column</th><th>Type</th><th>Category</th><th>Harm</th><th>Confidence</th><th>Notice</th><th>Retention</th><th>Evidence</th><th>Status</th></tr></thead><tbody>
+<tr>
+<td><code>id</code></td>
+<td>bigserial</td>
+<td><span class="badge cat-not_personal">not_personal</span></td>
+<td><span class="badge harm-none">none</span></td>
+<td>high</td>
+<td>no</td>
+<td><br><span class="meta">Not personal data.</span></td>
+<td class="evidence">T-NUMERIC: numeric type is evidence against contact, free-text and name shapes; N-NOTPERSONAL: name token &#x27;id&#x27;</td>
+<td class="status"><span class="badge">auto</span></td>
+</tr>
+<tr class="high-harm-row">
+<td><code>full_name</code></td>
+<td>varchar(120)</td>
+<td><span class="badge cat-identifier">identifier</span></td>
+<td><span class="badge harm-high">high</span> <span class="badge sensitive tag">sensitive</span></td>
+<td>high</td>
+<td>yes</td>
+<td>36<br><span class="meta">Erase on withdrawal of consent or when the purpose is no longer served (DPDP Act s.8(7)); retain while the account is active and up to 36 months after closure only for compliance with law.</span></td>
+<td class="evidence">N-IDENTIFIER-STRONG: name phrase &#x27;full name&#x27;; V-NAME-HEURISTIC: 3/3 samples look like person names</td>
+<td class="status"><span class="badge">auto</span></td>
+</tr>
+<tr>
+<td><code>email</code></td>
+<td>varchar(255)</td>
+<td><span class="badge cat-contact">contact</span></td>
+<td><span class="badge harm-standard">standard</span></td>
+<td>high</td>
+<td>yes</td>
+<td>24<br><span class="meta">Erase on withdrawal of consent or when the purpose is no longer served (DPDP Act s.8(7)); retain while the account or support relationship is active and up to 24 months after the last interaction.</span></td>
+<td class="evidence">N-CONTACT-STRONG: name token &#x27;email&#x27;; V-EMAIL: 3/3 samples match email</td>
+<td class="status"><span class="badge">auto</span></td>
+</tr>
+<tr>
+<td><code>contact_no</code></td>
+<td>varchar(20)</td>
+<td><span class="badge cat-contact">contact</span></td>
+<td><span class="badge harm-standard">standard</span></td>
+<td>high</td>
+<td>yes</td>
+<td>24<br><span class="meta">Erase on withdrawal of consent or when the purpose is no longer served (DPDP Act s.8(7)); retain while the account or support relationship is active and up to 24 months after the last interaction.</span></td>
+<td class="evidence">N-CONTACT-WEAK: name token &#x27;contact&#x27;; V-PHONE-IN: 3/3 samples are Indian mobiles (…2345, …1234, …7654)</td>
+<td class="status"><span class="badge">auto</span></td>
+</tr>
+<tr class="high-harm-row">
+<td><code>dob</code></td>
+<td>date</td>
+<td><span class="badge cat-identifier">identifier</span></td>
+<td><span class="badge harm-high">high</span> <span class="badge sensitive tag">sensitive</span></td>
+<td>high</td>
+<td>yes</td>
+<td>36<br><span class="meta">Erase on withdrawal of consent or when the purpose is no longer served (DPDP Act s.8(7)); retain while the account is active and up to 36 months after closure only for compliance with law.</span></td>
+<td class="evidence">N-IDENTIFIER-STRONG: name token &#x27;dob&#x27;; V-DATE: 3/3 samples match date</td>
+<td class="status"><span class="badge">auto</span></td>
+</tr>
+<tr>
+<td><code>address_line</code></td>
+<td>text</td>
+<td><span class="badge cat-contact">contact</span></td>
+<td><span class="badge harm-standard">standard</span></td>
+<td>high</td>
+<td>yes</td>
+<td>24<br><span class="meta">Erase on withdrawal of consent or when the purpose is no longer served (DPDP Act s.8(7)); retain while the account or support relationship is active and up to 24 months after the last interaction.</span></td>
+<td class="evidence">N-CONTACT-STRONG: name phrase &#x27;address line&#x27;; V-ADDRESS: 3/3 samples look like addresses</td>
+<td class="status"><span class="badge">auto</span></td>
+</tr>
+<tr>
+<td><code>city</code></td>
+<td>varchar(80)</td>
+<td><span class="badge cat-not_personal">not_personal</span></td>
+<td><span class="badge harm-none">none</span></td>
+<td>medium</td>
+<td>no</td>
+<td><br><span class="meta">Not personal data.</span></td>
+<td class="evidence">N-LOCATION: location: personal only in combination; see README</td>
+<td class="status"><span class="badge">auto</span><div class="meta">Not personal alone; combined with full_name in this table it forms part of a personal record.</div></td>
+</tr>
+<tr>
+<td><code>pincode</code></td>
+<td>char(6)</td>
+<td><span class="badge cat-contact">contact</span></td>
+<td><span class="badge harm-standard">standard</span></td>
+<td>high</td>
+<td>yes</td>
+<td>24<br><span class="meta">Erase on withdrawal of consent or when the purpose is no longer served (DPDP Act s.8(7)); retain while the account or support relationship is active and up to 24 months after the last interaction.</span></td>
+<td class="evidence">N-CONTACT-STRONG: name token &#x27;pincode&#x27;; V-PIN-CODE: 3/3 samples match PIN code pattern</td>
+<td class="status"><span class="badge">auto</span></td>
+</tr>
+<tr class="high-harm-row">
+<td><code>pan_no</code></td>
+<td>char(10)</td>
+<td><span class="badge cat-identifier">identifier</span></td>
+<td><span class="badge harm-high">high</span> <span class="badge sensitive tag">sensitive</span></td>
+<td>high</td>
+<td>yes</td>
+<td>36<br><span class="meta">Erase on withdrawal of consent or when the purpose is no longer served (DPDP Act s.8(7)); retain while the account is active and up to 36 months after closure only for compliance with law.</span></td>
+<td class="evidence">N-IDENTIFIER-STRONG: name phrase &#x27;pan no&#x27;; V-PAN: 3/3 samples match PAN (…821K, …310M, …209Q); 3 individual PAN</td>
+<td class="status"><span class="badge">auto</span></td>
+</tr>
+<tr class="high-harm-row">
+<td><code>aadhaar_no</code></td>
+<td>varchar(14)</td>
+<td><span class="badge cat-identifier">identifier</span></td>
+<td><span class="badge harm-high">high</span> <span class="badge sensitive tag">sensitive</span></td>
+<td>high</td>
+<td>yes</td>
+<td>36<br><span class="meta">Erase on withdrawal of consent or when the purpose is no longer served (DPDP Act s.8(7)); retain while the account is active and up to 36 months after closure only for compliance with law.</span></td>
+<td class="evidence">N-IDENTIFIER-STRONG: name token &#x27;aadhaar&#x27;; V-AADHAAR-VERHOEFF: 3/3 samples match Aadhaar and pass Verhoeff (…9403, …6969, …8962)</td>
+<td class="status"><span class="badge">auto</span></td>
+</tr>
+<tr class="high-harm-row">
+<td><code>password_hash</code></td>
+<td>text</td>
+<td><span class="badge cat-credential">credential</span></td>
+<td><span class="badge harm-high">high</span> <span class="badge sensitive tag">sensitive</span></td>
+<td>high</td>
+<td>yes</td>
+<td>12<br><span class="meta">Retain only while the account is active and erase within 12 months after closure (DPDP Act s.8(7)).</span></td>
+<td class="evidence">N-CREDENTIAL-STRONG: name phrase &#x27;password hash&#x27;; V-BCRYPT: 2/3 samples match bcrypt hash; V-ARGON2: 1/3 samples match argon2 hash</td>
+<td class="status"><span class="badge">auto</span></td>
+</tr>
+<tr>
+<td><code>referral_code</code></td>
+<td>varchar(12)</td>
+<td><span class="badge cat-not_personal">not_personal</span></td>
+<td><span class="badge harm-none">none</span></td>
+<td>low</td>
+<td>no</td>
+<td><br><span class="meta">Not personal data.</span></td>
+<td class="evidence">N-NOTPERSONAL: name token &#x27;code&#x27;</td>
+<td class="status"><span class="badge">needs_review</span><span class="badge review tag">needs review</span><div class="meta">No samples available for this column; best guess from name and type only.</div></td>
+</tr>
+<tr>
+<td><code>status</code></td>
+<td>varchar(16)</td>
+<td><span class="badge cat-not_personal">not_personal</span></td>
+<td><span class="badge harm-none">none</span></td>
+<td>high</td>
+<td>no</td>
+<td><br><span class="meta">Not personal data.</span></td>
+<td class="evidence">N-NOTPERSONAL: name token &#x27;status&#x27;</td>
+<td class="status"><span class="badge">auto</span></td>
+</tr>
+<tr>
+<td><code>created_at</code></td>
+<td>timestamptz</td>
+<td><span class="badge cat-not_personal">not_personal</span></td>
+<td><span class="badge harm-none">none</span></td>
+<td>high</td>
+<td>no</td>
+<td><br><span class="meta">Not personal data.</span></td>
+<td class="evidence">T-TIMESTAMP: timestamp type is evidence against contact, free-text and name shapes; N-NOTPERSONAL: name phrase &#x27;created at&#x27;</td>
+<td class="status"><span class="badge">auto</span></td>
+</tr>
+<tr>
+<td><code>updated_at</code></td>
+<td>timestamptz</td>
+<td><span class="badge cat-not_personal">not_personal</span></td>
+<td><span class="badge harm-none">none</span></td>
+<td>high</td>
+<td>no</td>
+<td><br><span class="meta">Not personal data.</span></td>
+<td class="evidence">T-TIMESTAMP: timestamp type is evidence against contact, free-text and name shapes; N-NOTPERSONAL: name phrase &#x27;updated at&#x27;</td>
+<td class="status"><span class="badge">auto</span></td>
+</tr>
+</tbody></table>
+</section>
+<section class="table-section" data-table="orders">
+<h2>orders<span class="table-meta">1 personal of 8 columns</span></h2>
+<table>
+<thead><tr><th>Column</th><th>Type</th><th>Category</th><th>Harm</th><th>Confidence</th><th>Notice</th><th>Retention</th><th>Evidence</th><th>Status</th></tr></thead><tbody>
+<tr>
+<td><code>id</code></td>
+<td>bigserial</td>
+<td><span class="badge cat-not_personal">not_personal</span></td>
+<td><span class="badge harm-none">none</span></td>
+<td>high</td>
+<td>no</td>
+<td><br><span class="meta">Not personal data.</span></td>
+<td class="evidence">T-NUMERIC: numeric type is evidence against contact, free-text and name shapes; N-NOTPERSONAL: name token &#x27;id&#x27;</td>
+<td class="status"><span class="badge">auto</span></td>
+</tr>
+<tr class="high-harm-row">
+<td><code>user_id</code></td>
+<td>bigint</td>
+<td><span class="badge cat-identifier">identifier</span></td>
+<td><span class="badge harm-high">high</span> <span class="badge sensitive tag">sensitive</span></td>
+<td>medium</td>
+<td>yes</td>
+<td>36<br><span class="meta">Erase on withdrawal of consent or when the purpose is no longer served (DPDP Act s.8(7)); retain while the account is active and up to 36 months after closure only for compliance with law.</span></td>
+<td class="evidence">T-NUMERIC: numeric type is evidence against contact, free-text and name shapes; N-IDENTIFIER-WEAK: name token &#x27;user&#x27;; N-PEOPLE-LINK: reference to a people table or user identifier (J1: treated as personal)</td>
+<td class="status"><span class="badge">needs_review</span><span class="badge review tag">needs review</span><div class="meta">Name suggests identifier; no sample evidence on at least 1/3 of samples.</div></td>
+</tr>
+<tr>
+<td><code>order_total</code></td>
+<td>numeric(10,2)</td>
+<td><span class="badge cat-not_personal">not_personal</span></td>
+<td><span class="badge harm-none">none</span></td>
+<td>high</td>
+<td>no</td>
+<td><br><span class="meta">Not personal data.</span></td>
+<td class="evidence">T-NUMERIC: numeric type is evidence against contact, free-text and name shapes; N-NOTPERSONAL: name phrase &#x27;order total&#x27;</td>
+<td class="status"><span class="badge">auto</span></td>
+</tr>
+<tr>
+<td><code>currency</code></td>
+<td>char(3)</td>
+<td><span class="badge cat-not_personal">not_personal</span></td>
+<td><span class="badge harm-none">none</span></td>
+<td>high</td>
+<td>no</td>
+<td><br><span class="meta">Not personal data.</span></td>
+<td class="evidence">N-NOTPERSONAL: name token &#x27;currency&#x27;</td>
+<td class="status"><span class="badge">auto</span></td>
+</tr>
+<tr>
+<td><code>stock_qty</code></td>
+<td>integer</td>
+<td><span class="badge cat-not_personal">not_personal</span></td>
+<td><span class="badge harm-none">none</span></td>
+<td>high</td>
+<td>no</td>
+<td><br><span class="meta">Not personal data.</span></td>
+<td class="evidence">T-NUMERIC: numeric type is evidence against contact, free-text and name shapes; N-NOTPERSONAL: name token &#x27;stock&#x27;; N-NOTPERSONAL: name token &#x27;qty&#x27;</td>
+<td class="status"><span class="badge">auto</span></td>
+</tr>
+<tr>
+<td><code>status</code></td>
+<td>varchar(16)</td>
+<td><span class="badge cat-not_personal">not_personal</span></td>
+<td><span class="badge harm-none">none</span></td>
+<td>high</td>
+<td>no</td>
+<td><br><span class="meta">Not personal data.</span></td>
+<td class="evidence">N-NOTPERSONAL: name token &#x27;status&#x27;</td>
+<td class="status"><span class="badge">auto</span></td>
+</tr>
+<tr>
+<td><code>created_at</code></td>
+<td>timestamp with time zone</td>
+<td><span class="badge cat-not_personal">not_personal</span></td>
+<td><span class="badge harm-none">none</span></td>
+<td>high</td>
+<td>no</td>
+<td><br><span class="meta">Not personal data.</span></td>
+<td class="evidence">T-TIMESTAMP: timestamp type is evidence against contact, free-text and name shapes; N-NOTPERSONAL: name phrase &#x27;created at&#x27;</td>
+<td class="status"><span class="badge">auto</span></td>
+</tr>
+<tr>
+<td><code>updated_at</code></td>
+<td>timestamp with time zone</td>
+<td><span class="badge cat-not_personal">not_personal</span></td>
+<td><span class="badge harm-none">none</span></td>
+<td>high</td>
+<td>no</td>
+<td><br><span class="meta">Not personal data.</span></td>
+<td class="evidence">T-TIMESTAMP: timestamp type is evidence against contact, free-text and name shapes; N-NOTPERSONAL: name phrase &#x27;updated at&#x27;</td>
+<td class="status"><span class="badge">auto</span></td>
+</tr>
+</tbody></table>
+</section>
+<section class="table-section" data-table="payments">
+<h2>payments<span class="table-meta">1 personal of 8 columns</span></h2>
+<table>
+<thead><tr><th>Column</th><th>Type</th><th>Category</th><th>Harm</th><th>Confidence</th><th>Notice</th><th>Retention</th><th>Evidence</th><th>Status</th></tr></thead><tbody>
+<tr>
+<td><code>id</code></td>
+<td>bigserial</td>
+<td><span class="badge cat-not_personal">not_personal</span></td>
+<td><span class="badge harm-none">none</span></td>
+<td>high</td>
+<td>no</td>
+<td><br><span class="meta">Not personal data.</span></td>
+<td class="evidence">T-NUMERIC: numeric type is evidence against contact, free-text and name shapes; N-NOTPERSONAL: name token &#x27;id&#x27;</td>
+<td class="status"><span class="badge">auto</span></td>
+</tr>
+<tr>
+<td><code>order_id</code></td>
+<td>bigint</td>
+<td><span class="badge cat-not_personal">not_personal</span></td>
+<td><span class="badge harm-none">none</span></td>
+<td>high</td>
+<td>no</td>
+<td><br><span class="meta">Not personal data.</span></td>
+<td class="evidence">T-NUMERIC: numeric type is evidence against contact, free-text and name shapes; N-FK-NONPEOPLE: foreign key to non-people table &#x27;orders&#x27;</td>
+<td class="status"><span class="badge">auto</span></td>
+</tr>
+<tr class="high-harm-row">
+<td><code>card_number</code></td>
+<td>varchar(23)</td>
+<td><span class="badge cat-financial">financial</span></td>
+<td><span class="badge harm-high">high</span> <span class="badge sensitive tag">sensitive</span></td>
+<td>high</td>
+<td>yes</td>
+<td>96<br><span class="meta">Retain up to 96 months only where necessary for compliance with tax or accounting law (DPDP Act s.8(7)); otherwise erase when the purpose is no longer served.</span></td>
+<td class="evidence">N-FINANCIAL-STRONG: name phrase &#x27;card number&#x27;; V-CARD-LUHN: 3/3 samples pass Luhn; card number (…1111, …4444, …1881)</td>
+<td class="status"><span class="badge">auto</span></td>
+</tr>
+<tr>
+<td><code>amount</code></td>
+<td>numeric(10,2)</td>
+<td><span class="badge cat-not_personal">not_personal</span></td>
+<td><span class="badge harm-none">none</span></td>
+<td>high</td>
+<td>no</td>
+<td><br><span class="meta">Not personal data.</span></td>
+<td class="evidence">T-NUMERIC: numeric type is evidence against contact, free-text and name shapes; N-NOTPERSONAL: name token &#x27;amount&#x27;</td>
+<td class="status"><span class="badge">auto</span></td>
+</tr>
+<tr>
+<td><code>currency</code></td>
+<td>char(3)</td>
+<td><span class="badge cat-not_personal">not_personal</span></td>
+<td><span class="badge harm-none">none</span></td>
+<td>high</td>
+<td>no</td>
+<td><br><span class="meta">Not personal data.</span></td>
+<td class="evidence">N-NOTPERSONAL: name token &#x27;currency&#x27;</td>
+<td class="status"><span class="badge">auto</span></td>
+</tr>
+<tr>
+<td><code>billing_gstin</code></td>
+<td>char(15)</td>
+<td><span class="badge cat-not_personal">not_personal</span></td>
+<td><span class="badge harm-none">none</span></td>
+<td>high</td>
+<td>no</td>
+<td><br><span class="meta">Not personal data.</span></td>
+<td class="evidence">N-FINANCIAL-WEAK: name token &#x27;gstin&#x27;; V-GSTIN-BUSINESS: 1/1 samples match GSTIN with valid check character (…R1ZT); embedded PAN 4th letter is not P (business identifier, J3)</td>
+<td class="status"><span class="badge">auto</span><div class="meta">Business GSTIN: embedded PAN 4th letter is not P; treated as not personal (J3).</div></td>
+</tr>
+<tr>
+<td><code>status</code></td>
+<td>varchar(16)</td>
+<td><span class="badge cat-not_personal">not_personal</span></td>
+<td><span class="badge harm-none">none</span></td>
+<td>high</td>
+<td>no</td>
+<td><br><span class="meta">Not personal data.</span></td>
+<td class="evidence">N-NOTPERSONAL: name token &#x27;status&#x27;</td>
+<td class="status"><span class="badge">auto</span></td>
+</tr>
+<tr>
+<td><code>created_at</code></td>
+<td>timestamptz</td>
+<td><span class="badge cat-not_personal">not_personal</span></td>
+<td><span class="badge harm-none">none</span></td>
+<td>high</td>
+<td>no</td>
+<td><br><span class="meta">Not personal data.</span></td>
+<td class="evidence">T-TIMESTAMP: timestamp type is evidence against contact, free-text and name shapes; N-NOTPERSONAL: name phrase &#x27;created at&#x27;</td>
+<td class="status"><span class="badge">auto</span></td>
+</tr>
+</tbody></table>
+</section>
+<section class="table-section" data-table="support_tickets">
+<h2>support_tickets<span class="table-meta">3 personal of 7 columns</span></h2>
+<table>
+<thead><tr><th>Column</th><th>Type</th><th>Category</th><th>Harm</th><th>Confidence</th><th>Notice</th><th>Retention</th><th>Evidence</th><th>Status</th></tr></thead><tbody>
+<tr>
+<td><code>id</code></td>
+<td>bigserial</td>
+<td><span class="badge cat-not_personal">not_personal</span></td>
+<td><span class="badge harm-none">none</span></td>
+<td>high</td>
+<td>no</td>
+<td><br><span class="meta">Not personal data.</span></td>
+<td class="evidence">T-NUMERIC: numeric type is evidence against contact, free-text and name shapes; N-NOTPERSONAL: name token &#x27;id&#x27;</td>
+<td class="status"><span class="badge">auto</span></td>
+</tr>
+<tr class="high-harm-row">
+<td><code>user_id</code></td>
+<td>bigint</td>
+<td><span class="badge cat-identifier">identifier</span></td>
+<td><span class="badge harm-high">high</span> <span class="badge sensitive tag">sensitive</span></td>
+<td>medium</td>
+<td>yes</td>
+<td>36<br><span class="meta">Erase on withdrawal of consent or when the purpose is no longer served (DPDP Act s.8(7)); retain while the account is active and up to 36 months after closure only for compliance with law.</span></td>
+<td class="evidence">T-NUMERIC: numeric type is evidence against contact, free-text and name shapes; N-IDENTIFIER-WEAK: name token &#x27;user&#x27;; N-PEOPLE-LINK: reference to a people table or user identifier (J1: treated as personal)</td>
+<td class="status"><span class="badge">needs_review</span><span class="badge review tag">needs review</span><div class="meta">Name suggests identifier; no sample evidence on at least 1/3 of samples.</div></td>
+</tr>
+<tr>
+<td><code>subject</code></td>
+<td>varchar(200)</td>
+<td><span class="badge cat-free_text_pii">free_text_pii</span></td>
+<td><span class="badge harm-standard">standard</span></td>
+<td>low</td>
+<td>yes</td>
+<td>12<br><span class="meta">Retain in the support record only while the ticket is active and erase within 12 months after closure (DPDP Act s.8(7)).</span></td>
+<td class="evidence">N-FREE_TEXT_PII-WEAK: name token &#x27;subject&#x27;; T-FREE-TEXT: free-text candidate SQL type; V-FREETEXT-PII: 0/3 samples contain recognized PII patterns</td>
+<td class="status"><span class="badge">needs_review</span><span class="badge review tag">needs review</span><div class="meta">Free text with no PII found in samples; may contain personal data.</div></td>
+</tr>
+<tr>
+<td><code>remarks</code></td>
+<td>text</td>
+<td><span class="badge cat-free_text_pii">free_text_pii</span></td>
+<td><span class="badge harm-standard">standard</span></td>
+<td>medium</td>
+<td>yes</td>
+<td>12<br><span class="meta">Retain in the support record only while the ticket is active and erase within 12 months after closure (DPDP Act s.8(7)).</span></td>
+<td class="evidence">N-FREE_TEXT_PII-STRONG: name token &#x27;remarks&#x27;; T-FREE-TEXT: free-text candidate SQL type; V-FREETEXT-PII: Free text contains PII: 2 Indian mobile number(s) (…5678, …6780) in 2/3 samples</td>
+<td class="status"><span class="badge">needs_review</span><span class="badge review tag">needs review</span><div class="meta">Free text contains PII: 2 Indian mobile number(s) (…5678, …6780) in 2/3 samples</div></td>
+</tr>
+<tr>
+<td><code>status</code></td>
+<td>varchar(16)</td>
+<td><span class="badge cat-not_personal">not_personal</span></td>
+<td><span class="badge harm-none">none</span></td>
+<td>high</td>
+<td>no</td>
+<td><br><span class="meta">Not personal data.</span></td>
+<td class="evidence">N-NOTPERSONAL: name token &#x27;status&#x27;</td>
+<td class="status"><span class="badge">auto</span></td>
+</tr>
+<tr>
+<td><code>created_at</code></td>
+<td>timestamptz</td>
+<td><span class="badge cat-not_personal">not_personal</span></td>
+<td><span class="badge harm-none">none</span></td>
+<td>high</td>
+<td>no</td>
+<td><br><span class="meta">Not personal data.</span></td>
+<td class="evidence">T-TIMESTAMP: timestamp type is evidence against contact, free-text and name shapes; N-NOTPERSONAL: name phrase &#x27;created at&#x27;</td>
+<td class="status"><span class="badge">auto</span></td>
+</tr>
+<tr>
+<td><code>updated_at</code></td>
+<td>timestamptz</td>
+<td><span class="badge cat-not_personal">not_personal</span></td>
+<td><span class="badge harm-none">none</span></td>
+<td>high</td>
+<td>no</td>
+<td><br><span class="meta">Not personal data.</span></td>
+<td class="evidence">T-TIMESTAMP: timestamp type is evidence against contact, free-text and name shapes; N-NOTPERSONAL: name phrase &#x27;updated at&#x27;</td>
+<td class="status"><span class="badge">auto</span></td>
+</tr>
+</tbody></table>
+</section>
+<section class="table-section" data-table="event_attendees">
+<h2>event_attendees<span class="table-meta">4 personal of 8 columns</span></h2>
+<p class="meta table-note">Location fields are not personal alone; combined with attendee_name in this table they form part of a personal record.</p>
+<table>
+<thead><tr><th>Column</th><th>Type</th><th>Category</th><th>Harm</th><th>Confidence</th><th>Notice</th><th>Retention</th><th>Evidence</th><th>Status</th></tr></thead><tbody>
+<tr>
+<td><code>id</code></td>
+<td>bigserial</td>
+<td><span class="badge cat-not_personal">not_personal</span></td>
+<td><span class="badge harm-none">none</span></td>
+<td>high</td>
+<td>no</td>
+<td><br><span class="meta">Not personal data.</span></td>
+<td class="evidence">T-NUMERIC: numeric type is evidence against contact, free-text and name shapes; N-NOTPERSONAL: name token &#x27;id&#x27;</td>
+<td class="status"><span class="badge">auto</span></td>
+</tr>
+<tr>
+<td><code>event_code</code></td>
+<td>varchar(20)</td>
+<td><span class="badge cat-not_personal">not_personal</span></td>
+<td><span class="badge harm-none">none</span></td>
+<td>high</td>
+<td>no</td>
+<td><br><span class="meta">Not personal data.</span></td>
+<td class="evidence">N-NOTPERSONAL: name token &#x27;code&#x27;</td>
+<td class="status"><span class="badge">auto</span></td>
+</tr>
+<tr class="high-harm-row">
+<td><code>attendee_name</code></td>
+<td>varchar(120)</td>
+<td><span class="badge cat-identifier">identifier</span></td>
+<td><span class="badge harm-high">high</span> <span class="badge sensitive tag">sensitive</span></td>
+<td>high</td>
+<td>yes</td>
+<td>36<br><span class="meta">Erase on withdrawal of consent or when the purpose is no longer served (DPDP Act s.8(7)); retain while the account is active and up to 36 months after closure only for compliance with law.</span></td>
+<td class="evidence">N-IDENTIFIER-STRONG: name phrase &#x27;attendee name&#x27;; N-CHILDREN-CONTEXT: children-context token &#x27;attendee&#x27;; V-NAME-HEURISTIC: 3/3 samples look like person names</td>
+<td class="status"><span class="badge">auto</span><div class="meta">Table holds data about under-18s; see children note</div></td>
+</tr>
+<tr class="high-harm-row">
+<td><code>attendee_dob</code></td>
+<td>date</td>
+<td><span class="badge cat-children">children</span></td>
+<td><span class="badge harm-high">high</span> <span class="badge sensitive tag">sensitive</span></td>
+<td>high</td>
+<td>yes</td>
+<td>12<br><span class="meta">Verifiable parental consent required (DPDP Act s.9); retain only for event participation and erase within 12 months after the event unless retention is required by law (DPDP Act s.8(7)).</span></td>
+<td class="evidence">N-IDENTIFIER-STRONG: name token &#x27;dob&#x27;; N-CHILDREN-CONTEXT: children-context token &#x27;attendee&#x27;; V-DATE: 3/3 samples match date; V-DOB-UNDER18: 2/3 samples are under 18 at 2026-12-16</td>
+<td class="status"><span class="badge">auto</span><span class="badge children tag">under-18s: verifiable parental consent</span><div class="meta">Can hold under-18s: verifiable parental consent required; Under-18s: verifiable parental consent required; tracking, behavioural monitoring and targeted advertising directed at children are prohibited (DPDP Act s.9).</div></td>
+</tr>
+<tr>
+<td><code>guardian_email</code></td>
+<td>varchar(255)</td>
+<td><span class="badge cat-contact">contact</span></td>
+<td><span class="badge harm-standard">standard</span></td>
+<td>high</td>
+<td>yes</td>
+<td>24<br><span class="meta">Erase on withdrawal of consent or when the purpose is no longer served (DPDP Act s.8(7)); retain while the account or support relationship is active and up to 24 months after the last interaction.</span></td>
+<td class="evidence">N-CONTACT-STRONG: name token &#x27;email&#x27;; N-CHILDREN-CONTEXT: children-context token &#x27;guardian&#x27;; V-EMAIL: 1/1 samples match email</td>
+<td class="status"><span class="badge">auto</span><div class="meta">Table holds data about under-18s; see children note</div></td>
+</tr>
+<tr>
+<td><code>city</code></td>
+<td>varchar(80)</td>
+<td><span class="badge cat-not_personal">not_personal</span></td>
+<td><span class="badge harm-none">none</span></td>
+<td>medium</td>
+<td>no</td>
+<td><br><span class="meta">Not personal data.</span></td>
+<td class="evidence">N-LOCATION: location: personal only in combination; see README</td>
+<td class="status"><span class="badge">auto</span><div class="meta">Not personal alone; combined with attendee_name in this table it forms part of a personal record.</div></td>
+</tr>
+<tr class="high-harm-row">
+<td><code>medical_notes</code></td>
+<td>text</td>
+<td><span class="badge cat-health">health</span></td>
+<td><span class="badge harm-high">high</span> <span class="badge sensitive tag">sensitive</span></td>
+<td>high</td>
+<td>yes</td>
+<td>12<br><span class="meta">Retain only for event safety and erase within 12 months after the event unless retention is required by law for compliance (DPDP Act s.8(7)).</span></td>
+<td class="evidence">N-HEALTH-STRONG: name token &#x27;medical&#x27;; N-FREE_TEXT_PII-STRONG: name token &#x27;notes&#x27;; V-HEALTH-WORDS: 2/2 samples contain health words</td>
+<td class="status"><span class="badge">auto</span><div class="meta">Table holds data about under-18s; see children note</div></td>
+</tr>
+<tr>
+<td><code>created_at</code></td>
+<td>timestamptz</td>
+<td><span class="badge cat-not_personal">not_personal</span></td>
+<td><span class="badge harm-none">none</span></td>
+<td>high</td>
+<td>no</td>
+<td><br><span class="meta">Not personal data.</span></td>
+<td class="evidence">T-TIMESTAMP: timestamp type is evidence against contact, free-text and name shapes; N-NOTPERSONAL: name phrase &#x27;created at&#x27;</td>
+<td class="status"><span class="badge">auto</span></td>
+</tr>
+</tbody></table>
+</section>
+<section class="table-section" data-table="audit_log">
+<h2>audit_log<span class="table-meta">3 personal of 6 columns</span></h2>
+<table>
+<thead><tr><th>Column</th><th>Type</th><th>Category</th><th>Harm</th><th>Confidence</th><th>Notice</th><th>Retention</th><th>Evidence</th><th>Status</th></tr></thead><tbody>
+<tr>
+<td><code>id</code></td>
+<td>bigserial</td>
+<td><span class="badge cat-not_personal">not_personal</span></td>
+<td><span class="badge harm-none">none</span></td>
+<td>high</td>
+<td>no</td>
+<td><br><span class="meta">Not personal data.</span></td>
+<td class="evidence">T-NUMERIC: numeric type is evidence against contact, free-text and name shapes; N-NOTPERSONAL: name token &#x27;id&#x27;</td>
+<td class="status"><span class="badge">auto</span></td>
+</tr>
+<tr class="high-harm-row">
+<td><code>actor_user_id</code></td>
+<td>bigint</td>
+<td><span class="badge cat-identifier">identifier</span></td>
+<td><span class="badge harm-high">high</span> <span class="badge sensitive tag">sensitive</span></td>
+<td>medium</td>
+<td>yes</td>
+<td>36<br><span class="meta">Erase on withdrawal of consent or when the purpose is no longer served (DPDP Act s.8(7)); retain while the account is active and up to 36 months after closure only for compliance with law.</span></td>
+<td class="evidence">T-NUMERIC: numeric type is evidence against contact, free-text and name shapes; N-IDENTIFIER-WEAK: name token &#x27;user&#x27;; N-PEOPLE-LINK: reference to a people table or user identifier (J1: treated as personal)</td>
+<td class="status"><span class="badge">needs_review</span><span class="badge review tag">needs review</span><div class="meta">Name suggests identifier; no sample evidence on at least 1/3 of samples.</div></td>
+</tr>
+<tr>
+<td><code>Action</code></td>
+<td>varchar(40)</td>
+<td><span class="badge cat-not_personal">not_personal</span></td>
+<td><span class="badge harm-none">none</span></td>
+<td>high</td>
+<td>no</td>
+<td><br><span class="meta">Not personal data.</span></td>
+<td class="evidence">N-NOTPERSONAL: name token &#x27;action&#x27;</td>
+<td class="status"><span class="badge">auto</span></td>
+</tr>
+<tr class="high-harm-row">
+<td><code>ip_address</code></td>
+<td>inet</td>
+<td><span class="badge cat-identifier">identifier</span></td>
+<td><span class="badge harm-high">high</span> <span class="badge sensitive tag">sensitive</span></td>
+<td>high</td>
+<td>yes</td>
+<td>36<br><span class="meta">Erase on withdrawal of consent or when the purpose is no longer served (DPDP Act s.8(7)); retain while the account is active and up to 36 months after closure only for compliance with law.</span></td>
+<td class="evidence">T-INET: SQL type inet/cidr indicates an IP address column; N-IDENTIFIER-STRONG: name phrase &#x27;ip address&#x27;; V-IP: 3/3 samples are IP addresses</td>
+<td class="status"><span class="badge">auto</span></td>
+</tr>
+<tr>
+<td><code>details</code></td>
+<td>jsonb</td>
+<td><span class="badge cat-free_text_pii">free_text_pii</span></td>
+<td><span class="badge harm-standard">standard</span></td>
+<td>medium</td>
+<td>yes</td>
+<td>12<br><span class="meta">Retain in the support record only while the ticket is active and erase within 12 months after closure (DPDP Act s.8(7)).</span></td>
+<td class="evidence">N-FREE_TEXT_PII-STRONG: name token &#x27;details&#x27;; T-FREE-TEXT: free-text candidate SQL type; V-FREETEXT-PII: Free text contains PII: 1 email address(s) in 1/3 samples</td>
+<td class="status"><span class="badge">needs_review</span><span class="badge review tag">needs review</span><div class="meta">Free text contains PII: 1 email address(s) in 1/3 samples</div></td>
+</tr>
+<tr>
+<td><code>created_at</code></td>
+<td>timestamptz</td>
+<td><span class="badge cat-not_personal">not_personal</span></td>
+<td><span class="badge harm-none">none</span></td>
+<td>high</td>
+<td>no</td>
+<td><br><span class="meta">Not personal data.</span></td>
+<td class="evidence">T-TIMESTAMP: timestamp type is evidence against contact, free-text and name shapes; N-NOTPERSONAL: name phrase &#x27;created at&#x27;</td>
+<td class="status"><span class="badge">auto</span></td>
+</tr>
+</tbody></table>
+</section>
+<section class="stale"><h2>Stale decisions</h2><p>None.</p></section>
+<footer>
+<strong>What this map does not cover</strong>
+<ul>
+<li>A model in the loop: classification is rule-based with review where rules are silent.</li>
+<li>Inputs other than Postgres CREATE TABLE (spreadsheets, the support tool, the inbox).</li>
+<li>ALTER TABLE, schema changes over time, and other SQL dialects.</li>
+<li>Table-level combination analysis (for example city plus name in the same table).</li>
+<li>Multi-column consent tracking.</li>
+</ul>
+<p>Samples are never shown: evidence contains counts, pattern names and masked last-four characters only.</p>
+</footer>
+</div></body></html>

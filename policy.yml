@@ -1,0 +1,46 @@
+# Internal policy for the synthetic fixture.
+# Legal notes cite DPDP-NOTES.md (read from the Act); judgment calls cite DECISIONS-LOG.md.
+categories:
+  not_personal:
+    harm_tier: none
+    needs_notice: "no"
+    retention_months: ""
+    retention_why: "Not personal data."
+  identifier:
+    harm_tier: high
+    needs_notice: "yes"
+    retention_months: 36
+    retention_why: "Erase on withdrawal of consent or when the purpose is no longer served (DPDP Act s.8(7)); retain while the account is active and up to 36 months after closure only for compliance with law."
+  contact:
+    harm_tier: standard
+    needs_notice: "yes"
+    retention_months: 24
+    retention_why: "Erase on withdrawal of consent or when the purpose is no longer served (DPDP Act s.8(7)); retain while the account or support relationship is active and up to 24 months after the last interaction."
+  financial:
+    harm_tier: high
+    needs_notice: "yes"
+    retention_months: 96
+    retention_why: "Retain up to 96 months only where necessary for compliance with tax or accounting law (DPDP Act s.8(7)); otherwise erase when the purpose is no longer served."
+  health:
+    harm_tier: high
+    needs_notice: "yes"
+    retention_months: 12
+    retention_why: "Retain only for event safety and erase within 12 months after the event unless retention is required by law for compliance (DPDP Act s.8(7))."
+  children:
+    harm_tier: high
+    needs_notice: "yes"
+    retention_months: 12
+    retention_why: "Verifiable parental consent required (DPDP Act s.9); retain only for event participation and erase within 12 months after the event unless retention is required by law (DPDP Act s.8(7))."
+  credential:
+    harm_tier: high
+    needs_notice: "yes"
+    retention_months: 12
+    retention_why: "Retain only while the account is active and erase within 12 months after closure (DPDP Act s.8(7))."
+  free_text_pii:
+    harm_tier: standard
+    needs_notice: "yes"
+    retention_months: 12
+    retention_why: "Retain in the support record only while the ticket is active and erase within 12 months after closure (DPDP Act s.8(7))."
+children_note: "Under-18s: verifiable parental consent required; tracking, behavioural monitoring and targeted advertising directed at children are prohibited (DPDP Act s.9)."
+j8_children_table: "note_only"   # J8: keep each column's own category values, add the table note
+column_overrides: []

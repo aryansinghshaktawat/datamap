@@ -1,0 +1,39 @@
+name: Bug report
+description: Report a reproducible problem with Datamap
+title: "bug: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for helping improve Datamap. Please do **not** paste real personal data.
+        Use the synthetic fixture or a sanitised minimal reproduction.
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened?
+      description: Include the command, expected behaviour, and actual behaviour.
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Minimal reproduction
+      description: A schema/CSV snippet using synthetic values or a test case.
+  - type: input
+    id: version
+    attributes:
+      label: Datamap version / commit
+      placeholder: "0.1.0"
+  - type: input
+    id: python
+    attributes:
+      label: Python version
+      placeholder: "3.11"
+  - type: checkboxes
+    id: safety
+    attributes:
+      label: Data safety
+      options:
+        - label: I confirm this report contains no real personal data.
+          required: true

@@ -1,0 +1,4 @@
+id,actor_user_id,Action,ip_address,details,created_at
+1,1,login,203.0.113.24,"{""ua"": ""Mozilla/5.0""}",2026-12-10T09:00:00+05:30
+2,2,password_change,2001:db8::7,{},2026-12-11T19:45:00+05:30
+3,,export_orders,198.51.100.9,"{""rows"": 3, ""requested_by"": ""meera.iyer@example.com""}",2026-12-12T08:30:00+05:30

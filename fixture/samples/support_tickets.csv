@@ -1,0 +1,4 @@
+id,user_id,subject,remarks,status,created_at,updated_at
+9001,1,Refund not received,"Customer called from 98201 55678, wants the refund to the same card",open,2026-11-12T10:00:00+05:30,
+9002,3,Delivery issue,Courier left parcel with neighbour. Pls call back on +91-9123456780 after 6pm,pending,2026-11-14T15:20:00+05:30,2026-11-15T10:00:00+05:30
+9003,2,Charged twice,Duplicate charge on order 1002 for INR 249.50; refunded via original method,closed,2026-11-08T09:10:00+05:30,2026-11-08T16:05:00+05:30

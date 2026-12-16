@@ -1,0 +1,51 @@
+[project]
+name = "datamap"
+version = "0.1.0"
+description = "Schema-aware personal-data mapping for Postgres: evidence-backed, masked by default, offline."
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+authors = [{ name = "Aryan Singh Shaktawat" }]
+keywords = [
+  "data-privacy",
+  "dpdp",
+  "postgres",
+  "data-map",
+  "pii",
+  "privacy-engineering",
+  "data-governance",
+]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Environment :: Console",
+  "Intended Audience :: Developers",
+  "Intended Audience :: Legal Industry",
+  "License :: OSI Approved :: MIT License",
+  "Operating System :: OS Independent",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Topic :: Security",
+  "Topic :: Database",
+]
+dependencies = []
+
+[project.scripts]
+datamap = "datamap.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/aryansinghshaktawat/datamap"
+Repository = "https://github.com/aryansinghshaktawat/datamap"
+Issues = "https://github.com/aryansinghshaktawat/datamap/issues"
+Changelog = "https://github.com/aryansinghshaktawat/datamap/blob/main/CHANGELOG.md"
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+include = ["datamap*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

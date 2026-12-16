@@ -1,0 +1,4 @@
+id,full_name,email,contact_no,dob,address_line,city,pincode,pan_no,aadhaar_no,password_hash,status,created_at,updated_at
+1,Meera Iyer,meera.iyer@example.com,+91 98450 12345,1991-04-17,"Flat 12B, Lakeview Apts, 4th Cross",Bengaluru,560034,ABQPI4821K,3738 8772 9403,$2b$12$EML5bZvLsDDE2TjtPArSR02U263vZ.GwSVaj2QsXwg/MVU.ka86Ge,active,2026-11-02T10:15:00+05:30,
+2,राहुल वर्मा,RAHUL.V@EXAMPLE.IN,09876501234,1985-11-02,"House 7, Sector 21",Gurugram,122016,BVXPV7310M,278496506969,"$argon2id$v=19$m=65536,t=3,p=4$T16Pw4ojl9RLDwLGnBE/mO$Oozg9uXhSUw4Vn/cz/mOEZHem1Dwziw2Hg7HK7ETUob",active,2026-11-05T18:40:00+05:30,2026-12-01T09:00:00+05:30
+3,Fatima Shaikh,fatima_s@example.org,7021987654,2000-01-30,22 Marine Lines Road,Mumbai,400020,CKRPS2209Q,4952-2773-8962,$2b$12$PX595NBbNMVfP4YywJHzcU6XZ8XrTGejUQ3TZf4yDr6k/rh8YlXmV,blocked,2026-11-09T08:05:00+05:30,

@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="400" viewBox="0 0 1280 400" role="img" aria-labelledby="dm-banner-title">
+  <title id="dm-banner-title">Datamap — where is the personal data? Schema-aware personal-data mapping for Postgres.</title>
+  <defs>
+    <linearGradient id="dm-banner-bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#06101C"/>
+      <stop offset="0.55" stop-color="#0B1B2B"/>
+      <stop offset="1" stop-color="#102A3A"/>
+    </linearGradient>
+    <radialGradient id="dm-glow-a" cx="0.15" cy="0.1" r="0.7">
+      <stop offset="0" stop-color="#14B8A6" stop-opacity=".28"/>
+      <stop offset="1" stop-color="#14B8A6" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="dm-glow-b" cx="0.9" cy="0.9" r="0.65">
+      <stop offset="0" stop-color="#38BDF8" stop-opacity=".18"/>
+      <stop offset="1" stop-color="#38BDF8" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="dm-grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#7DD3FC" stroke-opacity=".07" stroke-width="1"/>
+    </pattern>
+    <filter id="dm-shadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="18" stdDeviation="22" flood-color="#000" flood-opacity=".35"/>
+    </filter>
+  </defs>
+  <rect width="1280" height="400" fill="url(#dm-banner-bg)"/>
+  <rect width="1280" height="400" fill="url(#dm-grid)"/>
+  <rect width="1280" height="400" fill="url(#dm-glow-a)"/>
+  <rect width="1280" height="400" fill="url(#dm-glow-b)"/>
+
+  <!-- left: mark and brand -->
+  <g transform="translate(70 82)">
+    <rect width="96" height="96" rx="24" fill="#081420" stroke="#1E3A4A" stroke-width="1.5"/>
+    <path d="M28 28 L68 68 M68 28 L28 68" stroke="#14B8A6" stroke-opacity=".2" stroke-width="2"/>
+    <rect x="18" y="18" width="22" height="22" rx="6" fill="#2DD4BF"/>
+    <rect x="37" y="37" width="22" height="22" rx="6" fill="#F59E0B"/>
+    <rect x="56" y="56" width="22" height="22" rx="6" fill="#38BDF8"/>
+    <rect x="56" y="18" width="22" height="22" rx="6" fill="#1E3A4A"/>
+    <rect x="18" y="56" width="22" height="22" rx="6" fill="#1E3A4A"/>
+    <circle cx="29" cy="29" r="4" fill="#06101C"/>
+    <circle cx="48" cy="48" r="4" fill="#06101C"/>
+    <circle cx="67" cy="67" r="4" fill="#06101C"/>
+  </g>
+  <text x="190" y="139" fill="#F8FAFC" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="68" font-weight="850" letter-spacing="-2.5">datamap</text>
+  <text x="193" y="180" fill="#5EEAD4" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="24" font-weight="650" letter-spacing="-0.4">Where is the personal data?</text>
+  <text x="193" y="222" fill="#94A3B8" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="17" font-weight="400">Schema-aware personal-data mapping for Postgres. Evidence-backed, private by default.</text>
+
+  <g font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="14" font-weight="600">
+    <rect x="70" y="274" width="178" height="40" rx="20" fill="#0F2433" stroke="#1E4A55"/>
+    <text x="159" y="299" text-anchor="middle" fill="#CCFBF1">Postgres schema</text>
+    <rect x="260" y="274" width="190" height="40" rx="20" fill="#0F2433" stroke="#1E4A55"/>
+    <text x="355" y="299" text-anchor="middle" fill="#CCFBF1">Reviewable evidence</text>
+    <rect x="462" y="274" width="158" height="40" rx="20" fill="#0F2433" stroke="#1E4A55"/>
+    <text x="541" y="299" text-anchor="middle" fill="#CCFBF1">Masked last-4</text>
+    <rect x="632" y="274" width="178" height="40" rx="20" fill="#0F2433" stroke="#1E4A55"/>
+    <text x="721" y="299" text-anchor="middle" fill="#CCFBF1">Offline · stdlib-only</text>
+  </g>
+
+  <!-- right: stylised data map card -->
+  <g transform="translate(856 54)" filter="url(#dm-shadow)">
+    <rect width="364" height="292" rx="22" fill="#0B1725" stroke="#1E3A4A"/>
+    <rect x="20" y="18" width="324" height="34" rx="10" fill="#07111F" stroke="#173247"/>
+    <circle cx="36" cy="35" r="4" fill="#F87171"/>
+    <circle cx="50" cy="35" r="4" fill="#FBBF24"/>
+    <circle cx="64" cy="35" r="4" fill="#34D399"/>
+    <text x="84" y="40" fill="#94A3B8" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13">outputs/data-map.csv</text>
+
+    <g font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12.5">
+      <text x="22" y="84" fill="#64748B">table.column</text>
+      <text x="206" y="84" fill="#64748B">category</text>
+      <line x1="20" y1="94" x2="344" y2="94" stroke="#173247"/>
+
+      <text x="22" y="122" fill="#E2E8F0">users.aadhaar_no</text>
+      <rect x="206" y="106" width="92" height="23" rx="11" fill="#0C4A6E"/>
+      <text x="252" y="122" text-anchor="middle" fill="#7DD3FC">identifier</text>
+
+      <text x="22" y="158" fill="#E2E8F0">payments.card_number</text>
+      <rect x="206" y="142" width="88" height="23" rx="11" fill="#78350F"/>
+      <text x="250" y="158" text-anchor="middle" fill="#FCD34D">financial</text>
+
+      <text x="22" y="194" fill="#E2E8F0">attendee_dob</text>
+      <rect x="206" y="178" width="82" height="23" rx="11" fill="#4C1D95"/>
+      <text x="247" y="194" text-anchor="middle" fill="#C4B5FD">children</text>
+
+      <text x="22" y="230" fill="#E2E8F0">tickets.remarks</text>
+      <rect x="206" y="214" width="104" height="23" rx="11" fill="#155E75"/>
+      <text x="258" y="230" text-anchor="middle" fill="#67E8F9">free_text_pii</text>
+
+      <text x="22" y="266" fill="#E2E8F0">users.city</text>
+      <rect x="206" y="250" width="102" height="23" rx="11" fill="#334155"/>
+      <text x="257" y="266" text-anchor="middle" fill="#CBD5E1">not_personal</text>
+    </g>
+
+    <g transform="translate(20 274)">
+      <circle cx="5" cy="-3" r="4" fill="#34D399"/>
+      <text x="16" y="1" fill="#86EFAC" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11" font-weight="600">LEAK GATE: ON · samples never quoted</text>
+    </g>
+  </g>
+</svg>

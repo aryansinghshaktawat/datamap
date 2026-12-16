@@ -1,0 +1,4 @@
+id,user_id,order_total,currency,stock_qty,status,created_at,updated_at
+1001,1,1499.00,INR,3,paid,2026-11-03T11:00:00+05:30,2026-11-03T11:05:00+05:30
+1002,2,249.50,INR,0,refunded,2026-11-06T12:30:00+05:30,2026-11-08T16:00:00+05:30
+1003,3,12999.00,INR,12,pending,2026-11-10T09:45:00+05:30,

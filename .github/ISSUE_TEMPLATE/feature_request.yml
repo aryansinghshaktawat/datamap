@@ -1,0 +1,40 @@
+name: Feature request
+description: Suggest a rule, input, output, or review workflow improvement
+title: "feat: "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Please keep the project offline and standard-library-only unless the proposal
+        explicitly discusses a trade-off. Never include real personal data.
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem or use case
+      description: What is hard today, and for whom?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed change
+      description: Describe the behaviour, evidence, and output impact.
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - Rules / patterns
+        - Schema or CSV input
+        - Policy / decisions workflow
+        - Reports / HTML / CSV
+        - CLI / developer experience
+        - Documentation
+  - type: checkboxes
+    id: safety
+    attributes:
+      label: Data safety
+      options:
+        - label: This request contains no real personal data.
+          required: true

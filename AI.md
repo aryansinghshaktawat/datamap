@@ -1,0 +1,8 @@
+# AI use
+
+- Planning: the original build plan (`proj.md`) was written with Claude and the gaps/update plan was supplied as `gaps.md`; the implementation followed them phase by phase. The plan deliberately left the law to the human/Act.
+- Code: an AI coding assistant (OpenCode / DeepSeek family model) implemented the package and tests from the supplied plans, using the provided `checksums.py` and `yamlmini.py` modules as the single source of truth. Corrections made while implementing the gaps plan are recorded in `ai-log.txt`.
+- Threw away: earlier duplicated checksum/YAML code was replaced with the provided modules; earlier redaction order (registry first, email last4) was replaced with the plan's order (card, Aadhaar, GSTIN, PAN, phone, email -> `[email]`, registry 6+ -> `[redacted]`); earlier all-GSTINs-personal rule was replaced by J3 conditional on embedded PAN 4th letter P; earlier Devanagari person-name heuristic missed combining marks and was fixed.
+- Not AI: every DPDP obligation and section number in `DPDP-NOTES.md` / `policy.yml` was checked against the official Gazette text linked there (not left to model memory); the internal judgment calls are recorded in `DECISIONS-LOG.md` and still require the candidate's own sign-off.
+- One thing the model got wrong about DPDP: no separate model Q&A session was run for this build, and I have not invented an error. A real discrepancy encountered while sourcing was a secondary web page labelling “Data Principal” as s.2(k) and “child” as s.2(k); the Gazette text is Data Principal s.2(j), child s.2(f) and personal data s.2(t), which is what `DPDP-NOTES.md` records.
+- No real personal data was pasted into any prompt; the fixture is synthetic and generated with checksums.

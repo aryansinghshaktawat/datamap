@@ -1,0 +1,4 @@
+id,event_code,attendee_name,attendee_dob,guardian_email,city,medical_notes,created_at
+1,HACK-JAN27,Ananya Rao,2011-06-09,parent.rao@example.com,Pune,Peanut allergy,2026-12-01T10:00:00+05:30
+2,HACK-JAN27,Kabir Singh,2010-02-14,,Delhi,,2026-12-02T11:30:00+05:30
+3,HACK-JAN27,Devika Menon,1996-08-23,,Kochi,Uses a wheelchair; needs ramp access,2026-12-03T14:15:00+05:30
